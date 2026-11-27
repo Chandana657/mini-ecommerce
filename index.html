@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEasy - Mini E-Commerce</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🛍️ ShopEasy
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+
+            <button id="searchBtn">🔍</button>
+        </div>
+
+        <button class="cart-button" id="cartBtn">
+            🛒 Cart
+            <span id="cartCount">0</span>
+        </button>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Discover Your Style</h1>
+
+            <p>
+                Find the best products at the best prices.
+            </p>
+
+            <button id="shopNowBtn">
+                Shop Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- Categories -->
+
+        <section class="category-section">
+
+            <h2>Shop by Category</h2>
+
+            <div class="categories">
+
+                <button class="category-btn active"
+                        data-category="All">
+                    All
+                </button>
+
+                <button class="category-btn"
+                        data-category="Clothing">
+                    👕 Clothing
+                </button>
+
+                <button class="category-btn"
+                        data-category="Shoes">
+                    👟 Shoes
+                </button>
+
+                <button class="category-btn"
+                        data-category="Electronics">
+                    💻 Electronics
+                </button>
+
+                <button class="category-btn"
+                        data-category="Accessories">
+                    👜 Accessories
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Products -->
+
+        <section class="products-section">
+
+            <div class="section-heading">
+
+                <h2>Our Products</h2>
+
+                <select id="sortSelect">
+
+                    <option value="default">
+                        Sort By
+                    </option>
+
+                    <option value="low">
+                        Price: Low to High
+                    </option>
+
+                    <option value="high">
+                        Price: High to Low
+                    </option>
+
+                    <option value="rating">
+                        Highest Rated
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Loading message -->
+
+            <div id="loading">
+                Loading products...
+            </div>
+
+
+            <!-- Product cards will be created here -->
+
+            <div
+                class="products-container"
+                id="productsContainer">
+            </div>
+
+
+            <!-- No products -->
+
+            <div id="noProducts" class="hidden">
+                <h3>No products found 😔</h3>
+                <p>Try another search.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>🛒 Your Cart</h2>
+
+            <button id="closeCart">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div id="cartItems">
+
+            <!-- Cart items will be inserted here -->
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span>Total:</span>
+
+                <strong id="cartTotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+            <button
+                id="checkoutBtn"
+                class="checkout-btn">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= PRODUCT DETAILS MODAL ================= -->
+
+    <div class="modal" id="productModal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-modal"
+                id="closeModal">
+                ✕
+            </button>
+
+            <div id="productDetails">
+                <!-- Product details inserted by JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CHECKOUT MODAL ================= -->
+
+    <div class="modal" id="checkoutModal">
+
+        <div class="modal-content checkout-content">
+
+            <button
+                class="close-modal"
+                id="closeCheckout">
+                ✕
+            </button>
+
+            <h2>Checkout</h2>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        placeholder="Enter your address"
+                        required>
+                    </textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Payment Method
+                    </label>
+
+                    <select id="payment" required>
+
+                        <option value="">
+                            Select Payment Method
+                        </option>
+
+                        <option value="cod">
+                            Cash on Delivery
+                        </option>
+
+                        <option value="upi">
+                            UPI
+                        </option>
+
+                        <option value="card">
+                            Credit / Debit Card
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="checkout-summary">
+
+                    <span>
+                        Order Total
+                    </span>
+
+                    <strong id="checkoutTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="place-order-btn">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SUCCESS MESSAGE ================= -->
+
+    <div
+        class="success-message"
+        id="successMessage">
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>Order Placed!</h2>
+
+            <p>
+                Thank you for shopping with ShopEasy.
+            </p>
+
+            <button id="continueShopping">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>🛍️ ShopEasy</h3>
+
+        <p>
+            Your simple online shopping destination.
+        </p>
+
+        <p>
+            © 2026 ShopEasy. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
